@@ -44,12 +44,29 @@
 
       devShells = forAllSystems (pkgs: {
         default = pkgs.mkShell {
-          packages = with pkgs; [
-            nodejs_22
-            nodePackages.npm
-            nodePackages.prettier
-            nodePackages.eslint
-            python3
+          packages =
+            let
+              ragPython = pkgs.python3.withPackages (ps: [
+                ps.fastapi
+                ps.uvicorn
+                ps."python-dotenv"
+                ps.requests
+                ps.numpy
+                ps.torch
+                ps."sentence-transformers"
+                ps.chromadb
+                ps."rank-bm25"
+                ps.nltk
+                ps.tqdm
+                ps.pydantic
+              ]);
+            in
+            with pkgs; [
+              nodejs_22
+              nodePackages.npm
+              nodePackages.prettier
+              nodePackages.eslint
+              ragPython
             pkg-config
             sqlite
             jq

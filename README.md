@@ -111,6 +111,17 @@ nix build .#paperless-ai
 nix run .#paperless-ai
 ```
 
+The `paperless-ai` launcher starts both services:
+
+- Node.js web UI/API on `PAPERLESS_AI_PORT` (default `3000`)
+- Python RAG service on `PAPERLESS_AI_RAG_PORT` (default `8000`)
+
+Disable RAG startup explicitly with:
+
+```bash
+RAG_SERVICE_ENABLED=false nix run .#paperless-ai
+```
+
 ### Enter development shell
 
 ```bash
